@@ -1,0 +1,14 @@
+[Unit]
+Description=STM32 Mouse/Keyboard to Gamepad Bridge v3
+After=local-fs.target stm32-hid-gamepad-v3.service
+Requires=stm32-hid-gamepad-v3.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/stm32-mkb-bridge-v3
+Restart=always
+RestartSec=0.15
+
+[Install]
+WantedBy=multi-user.target

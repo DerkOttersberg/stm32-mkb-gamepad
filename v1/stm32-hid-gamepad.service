@@ -1,0 +1,12 @@
+[Unit]
+Description=STM32 USB HID gamepad gadget
+After=local-fs.target systemd-modules-load.service sys-kernel-config.mount
+Wants=sys-kernel-config.mount
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/stm32-hid-gamepad.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

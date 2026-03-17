@@ -1,0 +1,18 @@
+[Unit]
+Description=STM32 MKB-to-Gamepad C Bridge
+After=stm32-hid-gamepad.service
+Requires=stm32-hid-gamepad.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/stm32-mkb-bridge
+Restart=always
+RestartSec=0.15
+
+[Install]
+# Prevent systemd from throttling restarts
+# StartLimitIntervalSec goes under [Unit] on this systemd version
+
+[Install]
+WantedBy=multi-user.target
